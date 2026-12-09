@@ -14,6 +14,7 @@ export class Resumenanaliticoservice {
 
   getRefsumenAnalitico(): Observable<IResumenanalitico[]> {
     var url = this._apiUrl + 'GetRersumenAnalitico';
+    debugger;
     return this._http.get<IResumenanalitico[]>(url);
   }
 

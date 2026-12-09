@@ -66,7 +66,6 @@ export class EventosService {
 
   getCalendarEventsByYearMonth(year: number, month: number): Observable<EventoCalendarDto[]> {
     const url = `${this._apiUrl}GetEventosCalendario?year=${year}&month=${month}`;
-    debugger;
     return this.http.get<EventoCalendarDto[]>(`${this._apiUrl}GetEventosCalendario?year=${year}&month=${month}`);
   }
 
