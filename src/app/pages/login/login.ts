@@ -96,15 +96,22 @@ export class Login {
 
     this.usuarioResult = await firstValueFrom(this.loginService.getPassword(Email, Pswd));
 
-    if (this.usuarioResult.rol != 'Administrador') {
-      this.snackBar.open('Solo Administradores tienen acceso', 'Cerrar', {
-        duration: 4000,
-        horizontalPosition: 'center',
-        verticalPosition: 'bottom',
-        panelClass: ['snackbar-error'],
-      });
-      return;
-    }
+    // if(this.usuarioResult == null){
+    //   this.snackBar.open('El usuario no existe.', 'Cerrar', {
+    //     duration: 3000,
+    //   });
+    //   return;
+    // }
+
+    // if (this.usuarioResult.rol != 'Administrador') {
+    //   this.snackBar.open('Solo Administradores tienen acceso', 'Cerrar', {
+    //     duration: 4000,
+    //     horizontalPosition: 'center',
+    //     verticalPosition: 'bottom',
+    //     panelClass: ['snackbar-error'],
+    //   });
+    //   return;
+    // }
 
     if (!this.usuarioResult || this.usuarioResult.idUsuario === 0) {
       console.log('El usuario no existe.');
