@@ -1,11 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { Navbar } from "../navbar/navbar";
 import { Router, RouterOutlet } from "@angular/router";
-import { Navbaruser } from '../navbauser/navbaruser/navbaruser';
+
 
 @Component({
   selector: 'app-main-layout',
-  imports: [Navbar, RouterOutlet, Navbaruser],
+  imports: [Navbar, RouterOutlet],
   templateUrl: './main-layout.html',
   styleUrl: './main-layout.css',
 })

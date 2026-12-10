@@ -1,12 +1,8 @@
 <div class="layout-container">
-  @if(rolUsuario == 'Administrador')
-  {
+
     <app-navbar></app-navbar>
-  }
-  @else if(rolUsuario == 'Usuario')
-  {
-    <app-navbaruser></app-navbaruser>
-  }
+
+
   <div class="view-content">
     <router-outlet></router-outlet>
   </div>
