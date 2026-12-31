@@ -6,7 +6,7 @@ import { MatSort } from '@angular/material/sort';
 import { MatPaginator } from '@angular/material/paginator';
 import { Resumenanaliticoservice } from './service/resumenanaliticoservice';
 import { CurrencyPipe, DatePipe, NgClass } from '@angular/common';
-import { MatFormField, MatLabel, MatSelect, MatOption } from "@angular/material/select";
+import { MatFormField } from "@angular/material/select";
 import { MONTH_CONSTANTS, YEAR_CONSTATS } from '../../Constants/app.constants';
 import { MatProgressSpinnerModule } from "@angular/material/progress-spinner";
 import { FormsModule } from '@angular/forms';
@@ -17,7 +17,6 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
-import { MatIcon } from "@angular/material/icon";
 import { Router } from '@angular/router';
 
 @Component({

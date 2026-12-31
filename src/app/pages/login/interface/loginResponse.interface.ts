@@ -7,4 +7,5 @@ export interface LoginRespondeDTO {
     nombre?: string;
     apellidos?: string;
     rol?: string;
+    token? : string;
 }

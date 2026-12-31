@@ -39,6 +39,7 @@ export class Navbar implements OnInit {
     window.localStorage.removeItem('nombre-usuario');
     window.localStorage.removeItem('rol-usuario');
     window.localStorage.removeItem('id-usuario');
+    window.localStorage.removeItem('token');
     // O limpiar todo el almacenamiento: window.localStorage.clear();
 
     // 2. Redirigir a la vista de Login

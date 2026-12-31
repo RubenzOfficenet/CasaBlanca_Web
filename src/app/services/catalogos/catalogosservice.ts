@@ -18,6 +18,7 @@ export class catalogosservice {
   constructor() { }
 
   getRols(): Observable<IRol[]> {
+    debugger;
     var url = this._apiUrl + 'GelAllRol';
     return this._http.get<IRol[]>(url);
   }

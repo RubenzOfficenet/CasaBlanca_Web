@@ -8,6 +8,9 @@ import { registerLocaleData } from '@angular/common';
 import localeEsMx from '@angular/common/locales/es-MX';
 import { provideNativeDateAdapter } from '@angular/material/core';
 
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
+import { authInterceptor } from '../app/pages/interceptor/auth.interceptor';
+
 registerLocaleData(localeEsMx);
 
 export const appConfig: ApplicationConfig = {
@@ -15,6 +18,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideNativeDateAdapter(),
     { provide: LOCALE_ID, useValue: 'es-MX' },
-    provideRouter(routes)
+    provideRouter(routes),
+    provideHttpClient(withInterceptors([authInterceptor]))
   ]
 };

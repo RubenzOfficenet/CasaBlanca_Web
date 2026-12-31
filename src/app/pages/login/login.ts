@@ -1,8 +1,8 @@
-import { booleanAttribute, Component, inject, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, FormControl, FormsModule, NgForm, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Loginservices } from './service/loginservices';
-import { MatSnackBar, MatSnackBarModule } from '@angular/material/snack-bar';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { LoginRespondeDTO } from './interface/loginResponse.interface';
 import { firstValueFrom } from 'rxjs';
 import { MatDialog } from '@angular/material/dialog';
@@ -20,7 +20,7 @@ export class Login {
   private readonly dialog = inject(MatDialog);
   private fb = inject(FormBuilder);
   private readonly snackBar = inject(MatSnackBar);
-  private debeCambiarPassword: boolean = true;
+  
   private router = inject(Router);
 
   // --- NUEVO: Estado y control para la ventana emergente de recuperación ---
@@ -37,6 +37,7 @@ export class Login {
     nombre: '',
     apellidos: '',
     rol: '',
+    token:''
   };
 
   formularioLogin = this.fb.group({
@@ -96,23 +97,6 @@ export class Login {
 
     this.usuarioResult = await firstValueFrom(this.loginService.getPassword(Email, Pswd));
 
-    // if(this.usuarioResult == null){
-    //   this.snackBar.open('El usuario no existe.', 'Cerrar', {
-    //     duration: 3000,
-    //   });
-    //   return;
-    // }
-
-    // if (this.usuarioResult.rol != 'Administrador') {
-    //   this.snackBar.open('Solo Administradores tienen acceso', 'Cerrar', {
-    //     duration: 4000,
-    //     horizontalPosition: 'center',
-    //     verticalPosition: 'bottom',
-    //     panelClass: ['snackbar-error'],
-    //   });
-    //   return;
-    // }
-
     if (!this.usuarioResult || this.usuarioResult.idUsuario === 0) {
       console.log('El usuario no existe.');
       this.snackBar.open('El usuario no existe.', 'Cerrar', {
@@ -128,10 +112,12 @@ export class Login {
         const _nombre: string = this.usuarioResult.nombre + ' ' + this.usuarioResult.apellidos;
         const _rol: string = this.usuarioResult.rol ?? '';
         const _idUsuario = this.usuarioResult.idUsuario;
+        const _token = this.usuarioResult.token ?? '';
 
         window.localStorage.setItem('nombre-usuario', _nombre);
         window.localStorage.setItem('rol-usuario', _rol);
         window.localStorage.setItem('id-usuario', _idUsuario.toString());
+        window.localStorage.setItem('token', _token);
 
         this.router.navigate(['/dashboard']).then(() => {
           window.location.reload();

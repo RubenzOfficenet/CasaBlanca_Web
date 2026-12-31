@@ -19,13 +19,13 @@
           "options": {
             "browser": "src/main.ts",
             "tsConfig": "tsconfig.app.json",
-            "assets": [
-              {
-                "glob": "**/*",
-                "input": "public",
-                "src/web.config"
-              }
-            ],
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "public"
+          },
+          "src/web.config"
+        ],
             "styles": [
               "src/material-theme.scss",
               "src/styles.css",
